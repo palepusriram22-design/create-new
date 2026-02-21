@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATE NEW() · blogging platform</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* global container & nav */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header + navigation */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo a {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0a2647; /* deep navy blue */
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2d2d2d;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0a2647;
+            border-bottom-color: #1e4a8b; /* medium blue */
+        }
+
+        /* footer */
+        .footer {
+            background: #0a2647; /* deep navy */
+            color: #f0f4fa;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid #1e3a5f;
+        }
+
+        .footer p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        /* page header (professional muted background) */
+        .page-header {
+            background: #f8faff;
+            border-bottom: 1px solid #d9e2f0;
+            padding: 2.8rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0a2647;
+            letter-spacing: -0.01em;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #3d4c63;
+            margin-top: 0.5rem;
+        }
+
+        /* section titles (blue accent left border) */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin: 3rem 0 1.8rem;
+            color: #0a2647;
+            border-left: 5px solid #1e4a8b;
+            padding-left: 1.2rem;
+        }
+
+        /* card grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f7;
+            transition: 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #bdd3f0;
+            box-shadow: 0 12px 24px rgba(10, 38, 71, 0.05);
+        }
+
+        .icon-large {
+            font-size: 2.2rem;
+            color: #1e4a8b; /* blue */
+            margin-bottom: 1.2rem;
+        }
+
+        .badge {
+            background: #eef4ff;
+            color: #0a2647;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid #cbdaf5;
+        }
+
+        /* contact page grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            border: 1px solid #e2eaf5;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: #f0f6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #0a2647;
+            border: 1px solid #cfdef5;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #cfdef5;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: 0.15s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1e4a8b;
+            box-shadow: 0 0 0 3px rgba(30, 74, 139, 0.1);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #0a2647; /* navy */
+            color: white;
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 1px solid #0a2647;
+        }
+
+        .btn:hover {
+            background: #1e4a8b;
+            border-color: #1e4a8b;
+            box-shadow: 0 8px 16px rgba(10, 38, 71, 0.12);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0a2647;
+            border: 1px solid #b0c8e8;
+        }
+
+        .btn-outline:hover {
+            background: #f0f6ff;
+            border-color: #1e4a8b;
+        }
+
+        /* blog meta */
+        .post-meta {
+            color: #5a6b7f;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        /* hero (homepage) */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #0a2647;
+            max-width: 800px;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #3a4a62;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e3eaf3;
+            margin: 2.5rem 0;
+        }
+
+        /* page section container */
+        .page-section {
+            display: none; /* controlled by JS */
+        }
+
+        /* simple pagination (blog) */
+        .pagination {
+            display: flex;
+            gap: 0.8rem;
+            margin: 3rem 0 2rem;
+        }
+
+        .pagination span {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid #d5e0f0;
+            border-radius: 2rem;
+            color: #0a2647;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        .pagination .active-page {
+            background: #0a2647;
+            color: white;
+            border-color: #0a2647;
+        }
+
+        /* service plan card specific */
+        .plan-price {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0a2647;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==========  NAVIGATION (same on all pages) ========== -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo"><a href="#">CREATE NEW()</a></div>
+        <ul class="nav-links">
+            <li><a href="#home-page" class="active">Home</a></li>
+            <li><a href="#about-page">About</a></li>
+            <li><a href="#blog-page">Blog</a></li>
+            <li><a href="#services-page">Services</a></li>
+            <li><a href="#contact-page">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ==========  ALL PAGES (as sections) ========== -->
+<div class="page-content">
+
+    <!-- ############  HOME PAGE  ############ -->
+    <section id="home-page" class="page-section">
+        <div class="container">
+            <div class="hero">
+                <h2>Publish your stories. Build your audience.</h2>
+                <p>A professional blogging platform for writers, thinkers, and industry experts.</p>
+                <a href="#" class="btn">Start writing →</a>
+            </div>
+            <hr>
+            <!-- Sections inside homepage -->
+            <h3 class="section-title">Editors' picks</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-pen-fancy icon-large"></i>
+                    <h3>Why longform journalism thrives</h3>
+                    <p>In-depth analysis and narrative depth are making a comeback.</p>
+                    <div class="post-meta">12 min read · 3 days ago</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line icon-large"></i>
+                    <h3>Data storytelling for professionals</h3>
+                    <p>How to integrate visual insights with narrative flow.</p>
+                    <div class="post-meta">8 min read · 1 week ago</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-code icon-large"></i>
+                    <h3>Developer diaries: building in public</h3>
+                    <p>Transparent product development through blogging.</p>
+                    <div class="post-meta">10 min read · 2 weeks ago</div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Platform capabilities</h3>
+            <div class="card-grid">
+                <div class="card"><i class="fas fa-bolt icon-large"></i><h4>Fast performance</h4><p>Global CDN, optimized assets.</p></div>
+                <div class="card"><i class="fas fa-lock icon-large"></i><h4>Data privacy</h4><p>GDPR compliant, no tracking.</p></div>
+                <div class="card"><i class="fas fa-palette icon-large"></i><h4>Custom themes</h4><p>Full CSS & layout control.</p></div>
+                <div class="card"><i class="fas fa-users icon-large"></i><h4>Team accounts</h4><p>Multi-author workspaces.</p></div>
+            </div>
+
+            <h3 class="section-title">Recent publications</h3>
+            <div class="card-grid">
+                <div class="card"><span class="badge">new</span><h4>Creative strategies for 2025</h4><p>by Michael Chen</p></div>
+                <div class="card"><span class="badge">trending</span><h4>The return of personal blogs</h4><p>by Sarah K.</p></div>
+                <div class="card"><span class="badge">interview</span><h4>Founder chat: blogging culture</h4><p>ep. 12</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- separator (light rule) -->
+    <div style="border-top: 1px solid #e0e8f2; margin: 3rem 0; display: none;"></div> <!-- hidden, just for structure -->
+
+    <!-- ############  ABOUT PAGE  ############ -->
+    <section id="about-page" class="page-section">
+        <div class="page-header">
+            <div class="container">
+                <h1>About CREATE NEW()</h1>
+                <p>Founded in 2020 · independent · writer-first</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card" style="padding:2.5rem;">
+                <i class="fas fa-quote-right" style="font-size:3rem; color:#d4e2fc; float:right;"></i>
+                <h2 style="margin-bottom:1.5rem; color:#0a2647;">Our mission</h2>
+                <p style="font-size:1.15rem; color:#2c3e50;">CREATE NEW() provides a clean, minimalist space for writers to publish without algorithmic noise. We believe in content ownership, readability, and fostering thoughtful communities. Thousands of blogs — from solo researchers to small teams — rely on our platform.</p>
+                <hr style="margin:2.5rem 0; border-color:#e0e8f2;">
+                <h3 style="color:#0a2647;">Core principles</h3>
+                <div class="card-grid" style="margin-top:1.8rem;">
+                    <div class="card"><i class="fas fa-feather icon-large"></i><h4>Freedom of expression</h4><p>No shadowbanning, no paywalls for basic features.</p></div>
+                    <div class="card"><i class="fas fa-hand-holding-heart icon-large"></i><h4>Reader supported</h4><p>We don't sell user data.</p></div>
+                    <div class="card"><i class="fas fa-globe icon-large"></i><h4>Global community</h4><p>Used in over 50 countries.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ############  BLOG PAGE  ############ -->
+    <section id="blog-page" class="page-section">
+        <div class="page-header">
+            <div class="container">
+                <h1>The official CREATE NEW() blog</h1>
+                <p>Product updates, team stories, and writing insights.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card-grid">
+                <div class="card"><span class="badge">product</span><h3>Custom domains: now available for all tiers</h3><p>Connect your own domain in two clicks – documentation updated.</p><div class="post-meta">March 12, 2025 · by Product team</div></div>
+                <div class="card"><span class="badge">community</span><h3>Writer spotlight: investigative journalism</h3><p>How Laura V. uses CREATE NEW() for her research outlet.</p><div class="post-meta">March 5, 2025 · by Community</div></div>
+                <div class="card"><span class="badge">feature</span><h3>Markdown editor + real‑time preview</h3><p>Faster writing with split view and shortcuts.</p><div class="post-meta">February 27, 2025 · by Engineering</div></div>
+                <div class="card"><span class="badge">guides</span><h3>Newsletter integration best practices</h3><p>Convert blog readers to subscribers.</p><div class="post-meta">February 20, 2025 · by Growth</div></div>
+                <div class="card"><span class="badge">release</span><h3>Dark mode and accessible themes</h3><p>WCAG‑compliant color schemes now available.</p><div class="post-meta">February 10, 2025 · by Design</div></div>
+            </div>
+            <!-- pagination -->
+            <div class="pagination">
+                <span class="active-page">1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>···</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ############  SERVICES PAGE  ############ -->
+    <section id="services-page" class="page-section">
+        <div class="page-header">
+            <div class="container">
+                <h1>Services & pricing</h1>
+                <p>Simple plans, transparent fees. No hidden costs.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card-grid">
+                <div class="card"><i class="fas fa-cloud-sun icon-large"></i><h3>Essential</h3><div class="plan-price">$0</div><p>Unlimited posts, CREATE NEW() subdomain, community support.</p><span class="badge">for personal blogs</span></div>
+                <div class="card"><i class="fas fa-rocket icon-large"></i><h3>Professional</h3><div class="plan-price">$8<span style="font-size:1rem;">/mo</span></div><p>Custom domain, analytics, newsletter tools, priority support.</p><span class="badge">most popular</span></div>
+                <div class="card"><i class="fas fa-building icon-large"></i><h3>Organization</h3><div class="plan-price">$24<span style="font-size:1rem;">/mo</span></div><p>Multi‑author, advanced roles, export & backup tools.</p></div>
+            </div>
+            <h3 class="section-title">Additional professional services</h3>
+            <div class="card-grid">
+                <div class="card"><i class="fas fa-magic icon-large"></i><h4>Migration support</h4><p>From WordPress, Medium, or Substack – flat fee $149.</p></div>
+                <div class="card"><i class="fas fa-paint-brush icon-large"></i><h4>Custom theme development</h4><p>Tailored design and frontend, from $399.</p></div>
+                <div class="card"><i class="fas fa-chart-line icon-large"></i><h4>Workshops for teams</h4><p>Content strategy & platform training. Inquire for quote.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ############  CONTACT PAGE  ############ -->
+    <section id="contact-page" class="page-section">
+        <div class="page-header">
+            <div class="container">
+                <h1>Contact and support</h1>
+                <p>We aim to respond within one business day.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="contact-grid">
+                <!-- left info -->
+                <div>
+                    <h3 style="color:#0a2647; margin-bottom:1.5rem;">Get in touch</h3>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-envelope"></i></span>
+                        <div><strong>Email</strong><br>hello@createnew.com</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fas fa-comment-dots"></i></span>
+                        <div><strong>Live support</strong><br>Mon–Fri, 9am–6pm (UTC)</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fab fa-twitter"></i></span>
+                        <div><strong>X / Twitter</strong><br>@createnew</div>
+                    </div>
+                    <hr style="margin:2rem 0; border-color:#dfeaf5;">
+                    <h4>Office & mailing</h4>
+                    <p>548 Market St, Suite 72640<br>San Francisco, CA 94104</p>
+                </div>
+                <!-- right form -->
+                <div>
+                    <h3 style="color:#0a2647; margin-bottom:1.5rem;">Send a message</h3>
+                    <form>
+                        <div class="form-group"><input type="text" placeholder="Full name"></div>
+                        <div class="form-group"><input type="email" placeholder="Work email"></div>
+                        <div class="form-group"><input type="text" placeholder="Subject (e.g. sales, support)"></div>
+                        <div class="form-group"><textarea placeholder="How can we help?"></textarea></div>
+                        <button type="submit" class="btn">Submit inquiry</button>
+                    </form>
+                </div>
+            </div>
+            <!-- additional contact section -->
+            <div style="margin: 3rem 0 2rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+                <div class="card"><i class="fas fa-phone-alt"></i> <strong>Press:</strong> +1 (415) 555‑0199</div>
+                <div class="card"><i class="fas fa-file-contract"></i> <strong>Partnerships:</strong> partners@createnew.com</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==========  FOOTER ========== -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 CREATE NEW(). All rights reserved. — Professional blogging platform.</p>
+        <p style="margin-top:1rem; color:#aac2e5;">Home · About · Blog · Services · Contact</p>
+    </div>
+</footer>
+
+<!-- Simple script to handle hash-based multi‑page display & active nav -->
+<script>
+    (function() {
+        const sections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const defaultHash = '#home-page';
+
+        function activatePageFromHash() {
+            let hash = window.location.hash;
+            // if no hash or invalid, set default
+            if (!hash || !document.querySelector(hash)) {
+                hash = defaultHash;
+                window.location.hash = defaultHash;
+            }
+
+            // hide all sections
+            sections.forEach(section => section.style.display = 'none');
+            const activeSection = document.querySelector(hash);
+            if (activeSection) activeSection.style.display = 'block';
+
+            // update active class on nav
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === hash) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('load', activatePageFromHash);
+        window.addEventListener('hashchange', activatePageFromHash);
+
+        if (!window.location.hash || window.location.hash === '#') {
+            window.location.hash = defaultHash;
+        } else {
+            activatePageFromHash(); // ensure correct on load
+        }
+    })();
+</script>
+
+<!-- fallback if js disabled -->
+<noscript>
+    <style>.page-section { display: block !important; }</style>
+</noscript>
+</body>
+</html>
